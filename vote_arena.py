@@ -11,20 +11,7 @@ from urllib.parse import urlparse, parse_qs
 
 PORT = int(os.environ.get("PORT", "8000"))
 
-# 토큰은 코드에 직접 쓰지 않고 환경변수(Render의 Environment 탭)에서만 읽어옵니다.
 TOKEN = os.environ.get("DISCORD_TOKEN")
-
-# ── 진단용: 실제로 어떤 값이 들어왔는지 안전하게(전체 노출 없이) 확인 ──
-if TOKEN:
-    _t = TOKEN.strip()
-    print(f"[진단] DISCORD_TOKEN 길이: {len(TOKEN)}자 (앞뒤 공백 제거 후 {len(_t)}자)")
-    print(f"[진단] 앞 6자: {TOKEN[:6]!r} / 뒤 4자: {TOKEN[-4:]!r}")
-    if TOKEN != _t:
-        print("[진단] ⚠️ 앞뒤에 공백/줄바꿈이 섞여 있습니다! Render에 다시 넣을 때 이 부분을 제거하세요.")
-    if TOKEN.count(".") != 2:
-        print(f"[진단] ⚠️ 정상 토큰은 보통 '.'이 2개 들어간 3부분 구조인데, 지금 값엔 '.'이 {TOKEN.count('.')}개입니다. 다른 값(Client Secret 등)을 넣었을 가능성이 있습니다.")
-else:
-    print("[진단] DISCORD_TOKEN 환경변수 자체가 비어있거나 존재하지 않습니다.")
 
 VOTE_LABEL = {"attend": "참여", "non_attend": "미참", "boarding": "부속", "late_attend": "늦참"}
 
@@ -286,7 +273,7 @@ function classSectionHTML(){
   }
   return `<div class="classSection">
     ${prof?`<p class="notice">현재 직업: ${esc(prof.name)} (${TL[prof.type].split('(')[0].trim()})<br>직업을 변경하시려면 아래에서 다시 선택해주세요.</p>`
-          :`<p class="warning">⚠️ 직업 미등록! 아래에서 직업을 등록해야 인원제한결과에 포함됩니다.</p>`}
+          :`<p class="warning"> 직업 미등록! 아래에서 직업을 등록해야 인원제한결과에 포함됩니다.</p>`}
     ${inner}</div>`;
 }
 
@@ -487,7 +474,7 @@ def start_web():
     srv = VoteServer(("0.0.0.0", PORT), Handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     print("=" * 56)
-    print("  거점전 선착순 통합 연습장")
+    print("  거점전 선착순 통합 시뮬레이터")
     print("=" * 56)
     print(f"  웹 주소:        http://localhost:{PORT}")
     for ip in local_ips():
